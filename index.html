@@ -673,6 +673,10 @@ body:not(.workbench-tools) :is(#btnExport,#btnImport,#cloudDot){display:none!imp
 @media(max-width:800px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-controls{grid-template-columns:1fr 1fr}.catalog-controls label:first-child{grid-column:1/-1}}
 @media(max-width:510px){.gallery-view .gal-content{padding:26px 16px 40px}.catalog-grid,.catalog-head{grid-template-columns:1fr}.catalog-head{gap:12px}.catalog-detail section{padding:15px}.catalog-outline{position:static}.catalog-detail section{scroll-margin-top:100px}}
 
+.catalog-to-top{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:12;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 13px;border:1px solid var(--line2);border-radius:999px;background:#fff;color:var(--ink);font-size:13px;font-weight:650;box-shadow:0 3px 14px #0002}
+.catalog-to-top[hidden]{display:none}
+.catalog-to-top:hover{border-color:var(--ink)}
+.catalog-to-top:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -13584,6 +13588,11 @@ function getProductCategory(p){
 // Public catalog navigation uses the repository's published catalog entries.
 // Browser-local edits and workbench drafts never become public gallery cards.
 var catalogQuery='', catalogCategory='', catalogBrand='', catalogDetail=null;
+function updateCatalogToTop(){
+  const b=$('catalogToTop');
+  if(b) b.hidden=!$('galleryView').classList.contains('active') || window.scrollY<420;
+}
+window.addEventListener('scroll',updateCatalogToTop,{passive:true});
 function publishedCatalog(){
   return (window.BUILTIN_PRODUCTS||[]).filter(p=>p && p.id && p.model);
 }
@@ -13685,10 +13694,15 @@ function showCatalogDetail(id){
   const c=$('galContent');
   c.innerHTML='<article class="catalog-detail"><div class="catalog-head"><div><div class="catalog-kicker">PRODUCT FILE</div><h1 tabindex="-1">'+esc(galleryLabel(p))+'</h1><dl class="catalog-quick">'+chosen.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl></div>'+catalogMedia(p,true)+'</div>'+
     '<nav class="catalog-outline" aria-label="图鉴目录">'+blocks.map(b=>'<button type="button" data-section="'+b.key+'">'+b.title+'</button>').join('')+'</nav>'+
-    blocks.map(b=>'<section id="catalog-'+b.key+'"><h2 tabindex="-1">'+b.title+'</h2>'+b.body+'</section>').join('')+'</article>';
+    blocks.map(b=>'<section id="catalog-'+b.key+'"><h2 tabindex="-1">'+b.title+'</h2>'+b.body+'</section>').join('')+
+    '<button type="button" id="catalogToTop" class="catalog-to-top" hidden><span aria-hidden="true">↑</span> 回到顶部</button></article>';
+  $('catalogToTop').addEventListener('click',()=>{
+    c.querySelector('h1').focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  });
   const header=document.querySelector('header');if(header)c.style.setProperty('--catalog-sticky-top',header.offsetHeight+'px');
   c.querySelectorAll('[data-section]').forEach(e=>e.addEventListener('click',()=>{const s=$('catalog-'+e.dataset.section);s.scrollIntoView({block:'start'});s.querySelector('h2').focus({preventScroll:true});}));
-  updateGlobalNav(); window.scrollTo(0,0);c.querySelector('h1').focus({preventScroll:true});
+  updateGlobalNav(); window.scrollTo(0,0);updateCatalogToTop();c.querySelector('h1').focus({preventScroll:true});
 }
 
 /* ================================================================
