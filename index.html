@@ -715,6 +715,10 @@ body:not(.workbench-tools) :is(#btnExport,#btnImport,#cloudDot){display:none!imp
 .catalog-lightbox-scroll.is-zoomed{display:block}
 .catalog-lightbox-scroll.is-zoomed img{max-width:none;max-height:none;width:auto;min-width:150%;height:auto;object-fit:contain}
 
+/* Keep the landing navigation distinct from the workbench. */
+.is-homepage #menuToggle{display:none!important}
+.hp-scroll-cue .hp-cue-text{font-family:var(--font);font-size:11px;letter-spacing:.15em;font-weight:550;color:rgba(255,255,255,.86);animation:none}
+.hp-scroll-cue:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:8px}
 </style>
 </head>
 <body>
@@ -768,8 +772,8 @@ body:not(.workbench-tools) :is(#btnExport,#btnImport,#cloudDot){display:none!imp
     </div>
   </div>
   <div class="hp-hero-fade"></div>
-  <button class="hp-scroll-cue" type="button" onclick="showWorkspace()" aria-label="进入工作区">
-    <span class="hp-cue-text">Explore</span>
+  <button class="hp-scroll-cue" type="button" onclick="showWorkspace()" aria-label="更多入口：灵感参考、联系方式等">
+    <span class="hp-cue-text">更多入口</span>
     <svg class="hp-cue-pixel" viewBox="0 0 32 48" shape-rendering="crispEdges" fill="#ffffff" aria-hidden="true">
       <g class="px-arrow px1">
         <rect x="0" y="0" width="4" height="4"/><rect x="4" y="4" width="4" height="4"/><rect x="8" y="8" width="4" height="4"/><rect x="12" y="12" width="4" height="4"/>
