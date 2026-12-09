@@ -346,12 +346,8 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdro
   .hbar-r .btn{padding:6px 10px;font-size:12px}
   .hbar-r .btn span{display:none}
   .ref-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
-  .menu-toggle{display:flex!important}
   input,textarea,select{font-size:16px}
 }
-.menu-toggle{display:none;align-items:center;justify-content:center;width:var(--tap);height:var(--tap);
-  border:1px solid var(--line2);border-radius:var(--radius-sm);background:#fff}
-.menu-toggle svg{width:20px;height:20px;color:var(--ink)}
 
 /* scrollbar */
 ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}
@@ -716,7 +712,6 @@ body:not(.workbench-tools) :is(#btnExport,#btnImport,#cloudDot){display:none!imp
 .catalog-lightbox-scroll.is-zoomed img{max-width:none;max-height:none;width:auto;min-width:150%;height:auto;object-fit:contain}
 
 /* Keep the landing navigation distinct from the workbench. */
-.is-homepage #menuToggle{display:none!important}
 .hp-scroll-cue .hp-cue-text{font-family:var(--font);font-size:11px;letter-spacing:.15em;font-weight:550;color:rgba(255,255,255,.86);animation:none}
 .hp-scroll-cue:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:8px}
 </style>
@@ -726,9 +721,6 @@ body:not(.workbench-tools) :is(#btnExport,#btnImport,#cloudDot){display:none!imp
 <!-- ===== HEADER ===== -->
 <header>
 <div class="hbar">
-  <button class="menu-toggle" id="menuToggle">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-  </button>
   <div class="brand" onclick="goHome()" style="cursor:pointer" title="返回首页">
     <svg viewBox="0 0 32 32" fill="none"><rect x="3" y="3" width="26" height="26" rx="5" stroke="#0a0a0a" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="#e60023"/><path d="M10 16h12" stroke="#0a0a0a" stroke-width="1.5"/></svg>
     装裱的艺术<span>The Art of Framing</span>
@@ -13489,7 +13481,6 @@ document.querySelectorAll(".nav-item").forEach(n=>{
 document.querySelectorAll(".wb-tab").forEach(n=>{
   n.onclick = ()=>{ curTab=n.dataset.tab; switchTab(); };
 });
-$("menuToggle").onclick = ()=> $("sidebar").classList.toggle("show");
 
 /* ================================================================
    HOMEPAGE RENDER (v4 modular)
