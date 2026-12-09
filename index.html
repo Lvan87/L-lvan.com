@@ -625,6 +625,54 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdro
 .gs-dot{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer;transition:background .2s}
 .gs-dot.active{background:var(--accent)}
 
+
+/* Public catalog and home navigation */
+body:not(.workbench-tools) :is(#btnExport,#btnImport,#cloudDot){display:none!important}
+.hp-hero-actions{flex-wrap:wrap;align-items:center;gap:12px}
+.hp-hero-cta{display:inline-flex;align-items:center;gap:12px;padding:10px 18px;min-height:44px;border:1px solid #ffffff91;border-radius:8px;color:#fff;font-weight:650;background:#1118}
+.hp-hero-cta.primary{background:#fff;color:var(--ink);border-color:#fff}
+.hp-hero-cta:hover{background:#333}
+.hp-hero-cta.primary:hover{background:#f4f4f4}
+.hp-hero-cta:focus-visible,.catalog-card:focus-visible,.catalog-controls :focus-visible,.catalog-detail a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.gallery-view .gal-content{max-width:1160px;margin:0 auto;padding:36px 24px 64px}
+.catalog-kicker{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.16em}
+.catalog-intro h1,.catalog-detail h1{font-size:clamp(30px,5vw,52px);letter-spacing:-.045em;line-height:1.1;margin:9px 0 12px;overflow-wrap:anywhere}
+.catalog-intro p,.catalog-copy{color:var(--ink2);max-width:68ch}
+.catalog-controls{display:grid;grid-template-columns:minmax(240px,2fr) 1fr 1fr;gap:12px;margin:24px 0 14px}
+.catalog-controls label{display:grid;gap:5px;font-weight:650;font-size:12px}
+.catalog-controls input,.catalog-controls select{width:100%;min-height:44px;border:1px solid var(--line2);background:#fff;border-radius:8px;color:var(--ink);padding:8px 12px}
+.catalog-count{margin:0 0 12px;color:var(--ink2);font-size:13px}
+.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.catalog-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;text-align:left;color:var(--ink);width:100%;box-shadow:var(--shadow)}
+.catalog-card:hover{border-color:var(--ink2)}
+.catalog-media{aspect-ratio:16/10;background:#ececee;color:#313136;display:grid;place-items:center;overflow:hidden}
+.catalog-media img{width:100%;height:100%;object-fit:cover}
+.catalog-placeholder{max-width:90%;text-align:center;font-weight:700;letter-spacing:.06em}
+.catalog-cardbody{display:grid;gap:6px;padding:15px;overflow-wrap:anywhere}
+.catalog-cardbody small,.catalog-meta{color:var(--ink2)}
+.catalog-cardbody strong{font-size:17px}
+.catalog-empty{grid-column:1/-1;border:1px dashed var(--line2);border-radius:12px;padding:28px;margin:0;text-align:center}
+.catalog-detail,.catalog-detail section{min-width:0}
+.catalog-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr);gap:24px;align-items:center;margin:14px 0 22px}
+.catalog-detail .catalog-media{border-radius:12px}
+.catalog-outline{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0;position:sticky;top:var(--catalog-sticky-top,56px);z-index:3;background:var(--soft);border-bottom:1px solid var(--line)}
+.catalog-outline button{min-height:40px;border:1px solid var(--line2);border-radius:7px;padding:5px 12px;background:#fff;color:var(--ink)}
+.catalog-detail section{scroll-margin-top:150px;margin-top:24px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:20px;overflow-wrap:anywhere}
+.catalog-detail h2{margin-bottom:10px;font-size:20px}
+.catalog-detail details{border-top:1px solid var(--line);padding:10px 0}
+.catalog-detail summary{cursor:pointer;font-weight:650;min-height:28px}
+.catalog-detail .catalog-copy{white-space:pre-line}
+.catalog-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.catalog-quick div{padding:9px 10px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.catalog-quick dt{font-size:12px;color:var(--ink2)}
+.catalog-quick dd{margin:2px 0 0;font-weight:650}
+.catalog-specs dt{font-weight:650;display:block}.catalog-specs dd{margin:0 0 8px;color:var(--ink2)}
+.catalog-detail li{margin:0 0 8px 18px}
+.catalog-part{padding:8px 0 10px;border-bottom:1px solid var(--line);max-width:78ch}
+.catalog-part:last-child{border:0}.catalog-part p{margin-top:4px}
+@media(max-width:800px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-controls{grid-template-columns:1fr 1fr}.catalog-controls label:first-child{grid-column:1/-1}}
+@media(max-width:510px){.gallery-view .gal-content{padding:26px 16px 40px}.catalog-grid,.catalog-head{grid-template-columns:1fr}.catalog-head{gap:12px}.catalog-detail section{padding:15px}.catalog-outline{position:static}.catalog-detail section{scroll-margin-top:100px}}
+
 </style>
 </head>
 <body>
@@ -673,9 +721,8 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdro
       <p class="hp-hero-text-en">Every electronic device deserves to be treasured. From teardown to design, from sketch to finished piece—redefining the aesthetics of technology through the art of framing.</p>
     </div>
     <div class="hp-hero-actions">
-      <span class="hp-hero-icon" title="产品图鉴" onclick="enterGallery()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M3 9h18M3 15h18"/></svg></span>
-      <span class="hp-hero-icon" title="灵感参考" onclick="enterWorkbench('reference')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
-      <span class="hp-hero-icon" title="设计工作台" onclick="enterWorkbench('products')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+      <button type="button" class="hp-hero-cta primary" onclick="enterGallery()">浏览作品 <span aria-hidden="true">→</span></button>
+      <button type="button" class="hp-hero-cta" onclick="enterWorkbench('products')">进入工作台</button>
     </div>
   </div>
   <div class="hp-hero-fade"></div>
@@ -783,7 +830,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdro
   <div class="page-topbar">
     <button class="btn btn-ghost btn-sm" onclick="exitGallery()" style="gap:6px">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-      返回工作区
+      <span id="galExitLabel">返回首页</span>
     </button>
     <div class="pt-title" id="galTitle">产品图鉴</div>
   </div>
@@ -13416,6 +13463,8 @@ function getBrandColor(brand){
 /* ---- 首页模块点击 → 进入工作台二级页面 ---- */
 var pageTitles = {products:'产品资料库',reference:'灵感参考',reviews:'设计稿审核',assistant:'AI 助手'};
 function enterWorkbench(tab){
+  document.body.classList.add('workbench-tools');
+  $('galleryView').classList.remove('active');
   document.body.classList.remove('is-homepage');
   document.body.classList.add('in-workspace');
   var home = $("homePage");
@@ -13436,6 +13485,7 @@ function goHome(){ showHero(); }
 
 /* 主页两级结构：L1 展示页（Hero）↔ L2 工作区 */
 function showHero(){
+  document.body.classList.remove('workbench-tools');
   document.body.classList.add('is-homepage');
   document.body.classList.remove('in-workspace');
   var home=$("homePage"), layout=$("appLayout"), gal=$("galleryView"), wv=$("workspaceView"), hv=$("heroView");
@@ -13449,6 +13499,7 @@ function showHero(){
   window.scrollTo(0,0);
 }
 function showWorkspace(){
+  document.body.classList.remove('workbench-tools');
   document.body.classList.remove('is-homepage');
   document.body.classList.add('in-workspace');
   var home=$("homePage"), layout=$("appLayout"), gal=$("galleryView"), wv=$("workspaceView"), hv=$("heroView");
@@ -13477,14 +13528,9 @@ function _isEmptyDraft(p){
 }
 /* 返回上一级：产品详情→列表；图鉴→上一层级/首页；tab 页→首页 */
 function goBack(){
-  if(typeof viewingProduct!=="undefined"&&viewingProduct){
-    viewingProduct=null; render(); updateGlobalNav(); window.scrollTo(0,0); return;
-  }
-  var gal=$("galleryView");
-  if(gal&&gal.classList.contains("active")){
-    if(typeof galLevel!=="undefined"&&galLevel!=="cats"){ galBack(); updateGlobalNav(); window.scrollTo(0,0); return; }
-    showWorkspace(); return;
-  }
+  const gal=$('galleryView');
+  if(gal&&gal.classList.contains('active')){exitGallery();return;}
+  if(typeof viewingProduct!=='undefined'&&viewingProduct){backToList();return;}
   showWorkspace();
 }
 /* 按当前页面状态刷新导航按钮与面包屑 */
@@ -13499,16 +13545,13 @@ function updateGlobalNav(){
   nav.classList.add("show");
   var crumb=$("gnCrumb"), back=$("gnBack"), path="";
   if(galActive){
-    path="工作区 / 产品图鉴";
-    var ci=(typeof GAL_CATEGORIES!=="undefined"&&galCat)?GAL_CATEGORIES.find(c=>c.id===galCat):null;
-    if(galLevel==="brands") path+=" / "+(ci?ci.name:galCat);
-    if(galLevel==="showcase") path+=" / "+(ci?ci.name:galCat)+" / "+(galBrand||"");
+    path="产品图鉴"+(catalogDetail?(" / "+galleryLabel(catalogDetail)):"");
   } else if(inApp){
     var p=(typeof viewingProduct!=="undefined"&&viewingProduct)?PRODUCTS.find(x=>x.id===viewingProduct):null;
     path="工作区 / "+(pageTitles[curTab]||"")+(p?(" / "+p.brand+" "+p.model):"");
   }
   if(crumb) crumb.textContent=path;
-  if(back) back.style.visibility=(galActive&&galLevel==="cats")?"hidden":"visible";
+  if(back) back.style.visibility=(galActive&&!catalogDetail)?"hidden":"visible";
   /* 固定栏「返回列表」按钮：仅在查看单个产品详情时出现 */
   var bl=$("btnBackList");
   if(bl) bl.style.display=(typeof viewingProduct!=="undefined"&&viewingProduct)?"inline-flex":"none";
@@ -13537,178 +13580,116 @@ function getProductCategory(p){
   return 'other';
 }
 
-/* 进入图鉴浏览器 */
+
+// Public catalog navigation uses the repository's published catalog entries.
+// Browser-local edits and workbench drafts never become public gallery cards.
+var catalogQuery='', catalogCategory='', catalogBrand='', catalogDetail=null;
+function publishedCatalog(){
+  return (window.BUILTIN_PRODUCTS||[]).filter(p=>p && p.id && p.model);
+}
+function galleryLabel(p){return [p.brand,p.model].filter(Boolean).join(' ');}
+function catalogAsset(value, image){
+  if(typeof value!=='string'||!value) return '';
+  if(image && /^data:image\/(?:jpeg|png|webp|gif|avif);base64,[a-z0-9+/=]+$/i.test(value)) return value;
+  try{
+    const u=new URL(value,location.href);
+    if(image && u.origin===location.origin && /^https?:$/.test(u.protocol)) return u.href;
+    if(u.protocol==='https:' || (!image && u.protocol==='http:')) return u.href;
+  }catch(_){}
+  return '';
+}
+function catalogPhotos(p){
+  const final=(Array.isArray(p.framedPhotos)?p.framedPhotos:[p.framedPhoto]).filter(Boolean);
+  return [...new Set(final.map(v=>catalogAsset(v,true)).filter(Boolean))];
+}
+function catalogCover(p){
+  return catalogPhotos(p)[0]||((p.images||[]).map(v=>catalogAsset(v,true)).find(Boolean))||'';
+}
+function catalogMedia(p,detail){
+  const src=catalogCover(p);
+  return '<div class="catalog-media">'+(src?'<img '+(detail?'':'loading="lazy" ')+'src="'+esc(src)+'" alt="'+esc(galleryLabel(p))+'">':'<span class="catalog-placeholder">'+esc(p.model)+'</span>')+'</div>';
+}
 function enterGallery(){
+  document.body.classList.remove('is-homepage','workbench-tools');
   document.body.classList.add('in-workspace');
-  $("homePage").style.display = "none";
-  $("appLayout").classList.add("hidden");
-  $("sidebar").classList.add("hidden");
-  document.body.classList.remove('is-homepage');
-  var gal = $("galleryView"); gal.classList.add("active");
-  galLevel = 'cats';
-  renderGalCats();
+  $('homePage').style.display='none';
+  $('appLayout').classList.add('hidden');
+  $('sidebar').classList.add('hidden');
+  $('galleryView').classList.add('active');
+  catalogQuery=''; catalogCategory=''; catalogBrand='';
+  renderCatalogList(true);
+}
+function exitGallery(){ if(catalogDetail) renderCatalogList(true); else showHero(); }
+function renderCatalogList(scroll){
+  catalogDetail=null;
+  $('galTitle').textContent='产品图鉴';
+  $('galExitLabel').textContent='返回首页';
+  const brands=[...new Set(publishedCatalog().map(p=>p.brand).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
+  const options=(pairs,value)=>pairs.map(([k,v])=>'<option value="'+esc(k)+'"'+(k===value?' selected':'')+'>'+esc(v)+'</option>').join('');
+  const c=$('galContent');
+  c.innerHTML='<div class="catalog-intro"><div class="catalog-kicker">FRAMING ARCHIVE</div><h1>产品图鉴</h1><p>从整机到一枚小零件，按机型查阅拆解资料和装裱作品。</p></div>'+
+    '<div class="catalog-controls"><label for="catalogSearch">搜索型号<input id="catalogSearch" type="search" placeholder="例如 iPhone 3GS 或小米 8" value="'+esc(catalogQuery)+'"></label>'+
+    '<label for="catalogCategory">分类<select id="catalogCategory">'+options([['','全部分类'],...GAL_CATEGORIES.map(x=>[x.id,x.name])],catalogCategory)+'</select></label>'+
+    '<label for="catalogBrand">品牌<select id="catalogBrand">'+options([['','全部品牌'],...brands.map(v=>[v,v])],catalogBrand)+'</select></label></div>'+
+    '<p id="catalogCount" class="catalog-count" role="status"></p><div id="catalogGrid" class="catalog-grid"></div>';
+  $('catalogSearch').addEventListener('input',e=>{catalogQuery=e.target.value;renderCatalogCards();});
+  $('catalogCategory').addEventListener('change',e=>{catalogCategory=e.target.value;renderCatalogCards();});
+  $('catalogBrand').addEventListener('change',e=>{catalogBrand=e.target.value;renderCatalogCards();});
+  renderCatalogCards();
   updateGlobalNav();
-  window.scrollTo(0,0);
+  if(scroll) window.scrollTo(0,0);
 }
-
-/* 退出图鉴 */
-function exitGallery(){ showWorkspace(); }
-
-/* 返回上一级 */
-function galBack(){
-  if(galLevel==='brands' && galCat){ renderGalCats(); return; }
-  if(galLevel==='showcase' && galBrand){ selectGalCategory(galCat); return; }
-  /* cats 级别无上级，不响应 */
+function renderCatalogCards(){
+  const terms=catalogQuery.trim().split(/\s+/).filter(Boolean).map(_normKey);
+  const items=publishedCatalog().filter(p=>(!catalogCategory||getProductCategory(p)===catalogCategory)&&(!catalogBrand||p.brand===catalogBrand)&&terms.every(w=>_normKey([p.brand,p.model,p.coverModel,p.category].join(' ')).includes(w))).slice().reverse();
+  $('catalogCount').textContent=items.length+' 个产品';
+  const grid=$('catalogGrid');
+  grid.innerHTML=items.length?items.map(p=>'<button type="button" class="catalog-card" data-id="'+esc(p.id)+'" aria-label="查看 '+esc(galleryLabel(p))+'">'+catalogMedia(p,false)+
+    '<span class="catalog-cardbody"><small>'+esc(p.brand||'')+' · '+esc((GAL_CATEGORIES.find(x=>x.id===getProductCategory(p))||{}).name||'')+'</small><strong>'+esc(p.model)+'</strong><span class="catalog-meta">'+(catalogPhotos(p).length?'成品与图鉴':'零件与参数图鉴')+' →</span></span></button>').join(''):
+    '<p class="catalog-empty">没有找到匹配的机型，试试其他关键词或清除筛选。</p>';
+  grid.querySelectorAll('[data-id]').forEach(e=>e.addEventListener('click',()=>showCatalogDetail(e.dataset.id)));
 }
-
-var galLevel = 'cats'; // cats | brands | showcase
-var galCat = null;
-var galBrand = null;
-
-/* ---- Level 1: 分类列表 ---- */
-function renderGalCats(){
-  galLevel = 'cats'; galCat = null; galBrand = null;
-  $("galTitle").textContent = '产品图鉴';
-  var c = $("galContent");
-
-  /* 统计每个分类的产品数 */
-  var counts = {};
-  GAL_CATEGORIES.forEach(function(ca){ counts[ca.id] = 0; });
-  PRODUCTS.forEach(function(p){
-    var cid = getProductCategory(p);
-    if(!counts[cid]) counts[cid] = 0;
-    counts[cid]++;
-  });
-
-  c.innerHTML = '<div class="gal-cats">'+GAL_CATEGORIES.map(function(ca){
-    return '<div class="gal-cat" onclick="selectGalCategory(\''+ca.id+'\')">'+
-      '<div class="gc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="'+ca.icon+'"/></svg></div>'+
-      '<h3>'+esc(ca.name)+'</h3><p>'+esc(ca.desc)+'</p>'+
-      '<span class="gc-count">'+counts[ca.id]+' 个产品</span></div>';
-  }).join('')+'</div>';
-  updateGlobalNav();
-}
-
-/* ---- Level 2: 品牌列表 ---- */
-function selectGalCategory(catId){
-  galLevel = 'brands'; galCat = catId; galBrand = null;
-  var catInfo = GAL_CATEGORIES.find(function(c){ return c.id===catId });
-  $("galTitle").textContent = catInfo ? catInfo.name : '产品图鉴';
-
-  var c = $("galContent");
-  var items = PRODUCTS.filter(function(p){ return getProductCategory(p)===catId });
-
-  /* 按品牌分组 */
-  var brands = {};
-  items.forEach(function(p){
-    var b = p.brand || '其他';
-    if(!brands[b]) brands[b] = [];
-    brands[b].push(p);
-  });
-
-  var brandKeys = Object.keys(brands).sort();
-
-  if(brandKeys.length===0){
-    c.innerHTML = '<div style="padding:60px;text-align:center;color:var(--ink3)"><p style="margin-bottom:12px">该分类暂无产品</p>'+
-      '<button class="btn btn-outline btn-sm" onclick="renderGalCats()">返回分类</button></div>';
-    return;
+function showCatalogDetail(id){
+  const p=publishedCatalog().find(v=>v.id===id); if(!p){renderCatalogList(true);return;}
+  catalogDetail=p;
+  $('galTitle').textContent='产品图鉴';
+  $('galExitLabel').textContent='返回图鉴';
+  const cats=Array.isArray(p.categories)?p.categories:[];
+  const parts=Array.isArray(p.parts)?p.parts:[];
+  const specs=Array.isArray(p.specs)?p.specs:[];
+  const timeline=Array.isArray(p.timeline)?p.timeline:[];
+  const sources=Array.isArray(p.dataSources)?p.dataSources:[];
+  const notes=typeof p.framingNotes==='string'?p.framingNotes:p.framingNotes?.notes;
+  const photoList=catalogPhotos(p);
+  const bodyCopy=(v)=>'<p class="catalog-copy">'+esc(String(v||'').replace(/\\n/g,'\n'))+'</p>';
+  const blocks=[];
+  const add=(key,title,body)=>{if(body)blocks.push({key,title,body});};
+  if(p.features||p.featuresEn){
+    const split=String(p.features||'').split(/\n+English · Overview\n+/);
+    add('overview','概述',bodyCopy(split[0])+(p.featuresEn||split[1]?'<details><summary>English overview</summary>'+bodyCopy(p.featuresEn||split[1])+'</details>':''));
   }
-
-  c.innerHTML =
-    '<button class="gal-back" onclick="galBack()" type="button">\u2190 返回上级</button>'+
-    '<div class="gal-breadcrumb">'+
-      '<span class="gal-bc-item" onclick="renderGalCats()">产品图鉴</span>'+
-      '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>'+
-      '<span>'+esc(catInfo?catInfo.name:catId)+'</span></div>'+
-    '<div class="gal-brand-grid">'+brandKeys.map(function(b){
-      var prods = brands[b];
-      return '<div class="gal-brand-card" onclick="selectGalBrand(\''+esc(b)+'\')">'+
-        '<div class="gb-logo">'+esc(b.substring(0,2))+'</div>'+
-        '<h4>'+esc(b)+'</h4>'+
-        '<div class="gb-count">'+prods.length+' 个产品</div></div>';
-    }).join('')+'</div>';
-  updateGlobalNav();
-}
-
-/* ---- Level 3: 作品展示（堆叠卡片） ---- */
-function selectGalBrand(brand){
-  galLevel = 'showcase'; galBrand = brand;
-  var catInfo = GAL_CATEGORIES.find(function(c){ return c.id===galCat });
-  $("galTitle").textContent = brand + (catInfo ? ' · '+catInfo.name : '');
-
-  var c = $("galContent");
-  var items = PRODUCTS.filter(function(p){
-    return (p.brand||'')===brand && getProductCategory(p)===galCat;
-  });
-
-  if(items.length===0){
-    c.innerHTML = '<div style="padding:60px;text-align:center;color:var(--ink3)">暂无产品</div>';
-    return;
+  function part(c){
+    const lead=String(c.desc||c.note||'').split(/(?<=[。！？])\s*|\n/).find(Boolean)||'';
+    const more=[c.desc!==lead&&c.desc,c.descEn,c.note!==lead&&c.note,c.noteEn].filter(Boolean);
+    return '<div class="catalog-part"><strong>'+esc(c.name||'未命名零件')+'</strong>'+(c.en?' <span class="catalog-meta">'+esc(c.en)+'</span>':'')+(lead?bodyCopy(lead):'')+
+      (more.length?'<details><summary>查看详细说明</summary>'+more.map(bodyCopy).join('')+'</details>':'')+'</div>';
   }
-
-  /* 取第一个产品的展示图（framedPhotos）作为堆叠卡片 */
-  var product = items[0];
-  var images = product.framedPhotos || [];
-
-  /* 如果没有成品图，用参考图或占位 */
-  if(images.length===0 && product.images) images = product.images.slice(0,5);
-  if(images.length===0) images = [''];
-
-  var cardsHtml = images.map(function(img,i){
-    var cls = i===0?'gs-active':(i===1?'gs-behind':'gs-exit');
-    var imgTag = img ? '<img src="'+esc(img.substring(0,999999))+'" loading="lazy" alt="'+esc(product.model)+'">' :
-      '<div style="width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,'+getBrandColor(product.brand)+',#222);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:600">'+esc(product.model)+'</div>';
-    return '<div class="gs-card '+cls+'" data-idx="'+i+'" onclick="gsGoTo('+i+')">'+imgTag+'</div>';
-  }).join('');
-
-  var dotsHtml = images.map(function(_,i){
-    return '<div class="gs-dot'+(i===0?' active':'')+'" onclick="gsGoTo('+i+')"></div>';
-  }).join('');
-
-  c.innerHTML =
-    '<button class="gal-back" onclick="galBack()" type="button">\u2190 返回上级</button>'+
-    '<div class="gal-breadcrumb">'+
-      '<span class="gal-bc-item" onclick="renderGalCats()">产品图鉴</span>'+
-      '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>'+
-      '<span class="gal-bc-item" onclick="selectGalCategory(&quot;'+esc(galCat)+'&quot;)">'+esc(catInfo?catInfo.name:galCat)+'</span>'+
-      '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>'+
-      '<span>'+esc(brand)+'</span></div>'+
-
-    '<div class="gal-showcase">'+
-      '<div class="gs-stack" id="gsStack">'+cardsHtml+'</div>'+
-
-      '<div class="gs-info">'+
-        '<h3>'+esc(product.brand)+' · '+esc(product.model)+'</h3>'+
-        '<div class="gs-meta">'+esc(product.category||'')+' · '+esc(product.size||'')+'</div>'+
-        '<div class="gs-desc">'+(product.framingNotes?esc(product.framingNotes):'暂无设计说明')+'</div>'+
-      '</div>'+
-
-      '<div class="gs-nav">'+
-        '<button onclick="gsPrev()" title="上一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>'+
-        '<div class="gs-dots" id="gsDots">'+dotsHtml+'</div>'+
-        '<button onclick="gsNext()" title="下一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>'+
-      '</div></div>';
-
-  window._gsIdx = 0;
-  window._gsTotal = images.length;
-  updateGlobalNav();
+  if(cats.length) add('parts','零件',cats.map(cat=>'<details><summary>'+esc(cat.name||cat.en||'零件组')+' · '+(cat.components||[]).length+' 项</summary>'+(cat.components||[]).map(part).join('')+'</details>').join(''));
+  else if(parts.length) add('parts','零件',parts.map(part).join(''));
+  if(specs.length)add('specs','参数','<dl class="catalog-specs">'+specs.map(s=>'<dt>'+esc(s.key)+'</dt><dd>'+esc(s.value)+'</dd>').join('')+'</dl>');
+  if(timeline.length)add('timeline','时间线','<ol>'+timeline.map(t=>'<li><strong>'+esc([t.date,t.title].filter(Boolean).join(' · '))+'</strong>'+bodyCopy(t.desc)+(t.en?'<details><summary>English</summary>'+bodyCopy(t.en)+'</details>':'')+'</li>').join('')+'</ol>');
+  if(notes||photoList.length||p.usageNotes||p.framingNotes?.notesEn) add('framing','装裱',photoList.slice(1).map(src=>'<div class="catalog-media"><img loading="lazy" src="'+esc(src)+'" alt="'+esc(galleryLabel(p)+'装裱成品')+'"></div>').join('')+
+    (notes?bodyCopy(notes):'')+(p.framingNotes?.notesEn?'<details><summary>English framing notes</summary>'+bodyCopy(p.framingNotes.notesEn)+'</details>':'')+(p.usageNotes?'<details><summary>装裱与资料口径补充</summary>'+bodyCopy(String(p.usageNotes).replace(/^本资料为导入预览。/,'') )+'</details>':''));
+  if(sources.length) add('sources','信源','<ul>'+sources.map(s=>{const url=catalogAsset(s?.url,false), name=typeof s==='string'?s:(s?.source||s?.name||'资料来源');return '<li>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a>':esc(name))+'</li>';}).join('')+'</ul>');
+  const chosen=[['产品分类',p.category],['发布时间',p.basicInfo?.releaseDate],['机身尺寸',p.size],['零件条目',cats.length?cats.reduce((a,c)=>a+(c.components||[]).length,0)+' 项':parts.length?parts.length+' 项':'']].filter(row=>row[1]);
+  const c=$('galContent');
+  c.innerHTML='<article class="catalog-detail"><div class="catalog-head"><div><div class="catalog-kicker">PRODUCT FILE</div><h1 tabindex="-1">'+esc(galleryLabel(p))+'</h1><dl class="catalog-quick">'+chosen.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl></div>'+catalogMedia(p,true)+'</div>'+
+    '<nav class="catalog-outline" aria-label="图鉴目录">'+blocks.map(b=>'<button type="button" data-section="'+b.key+'">'+b.title+'</button>').join('')+'</nav>'+
+    blocks.map(b=>'<section id="catalog-'+b.key+'"><h2 tabindex="-1">'+b.title+'</h2>'+b.body+'</section>').join('')+'</article>';
+  const header=document.querySelector('header');if(header)c.style.setProperty('--catalog-sticky-top',header.offsetHeight+'px');
+  c.querySelectorAll('[data-section]').forEach(e=>e.addEventListener('click',()=>{const s=$('catalog-'+e.dataset.section);s.scrollIntoView({block:'start'});s.querySelector('h2').focus({preventScroll:true});}));
+  updateGlobalNav(); window.scrollTo(0,0);c.querySelector('h1').focus({preventScroll:true});
 }
-
-/* 堆叠卡片导航 */
-function gsGoTo(idx){
-  if(idx<0||idx>=window._gsTotal) return;
-  window._gsIdx = idx;
-  var cards = document.querySelectorAll('#gsStack .gs-card');
-  cards.forEach(function(card,i){
-    card.className = 'gs-card'+
-      (i===idx?' gs-active':
-       (i===(idx-1+window._gsTotal)%window._gsTotal?' gs-exit':' gs-behind'));
-  });
-  var dots = document.querySelectorAll('#gsDots .gs-dot');
-  dots.forEach(function(d,i){ d.className='gs-dot'+(i===idx?' active':''); });
-}
-function gsPrev(){ gsGoTo((window._gsIdx-1+window._gsTotal)%window._gsTotal); }
-function gsNext(){ gsGoTo((window._gsIdx+1)%window._gsTotal); }
 
 /* ================================================================
    RENDER (workbench tabs)
