@@ -13622,6 +13622,7 @@ function getProductCategory(p){
 // Public catalog navigation uses the repository's published catalog entries.
 // Browser-local edits and workbench drafts never become public gallery cards.
 var catalogQuery='', catalogCategory='', catalogBrand='', catalogDetail=null;
+var catalogFromWorkspace=false;
 function updateCatalogToTop(){
   const b=$('catalogToTop');
   if(b) b.hidden=!$('galleryView').classList.contains('active') || window.scrollY<420;
@@ -13656,6 +13657,7 @@ function catalogMedia(p){
     (cover.status?'<span class="catalog-card-cover-tag">'+esc(cover.status)+'</span>':'')+'</div>':'';
 }
 function enterGallery(){
+  catalogFromWorkspace=$('workspaceView').classList.contains('show');
   document.body.classList.remove('is-homepage','workbench-tools');
   document.body.classList.add('in-workspace');
   $('homePage').style.display='none';
@@ -13665,11 +13667,15 @@ function enterGallery(){
   catalogQuery=''; catalogCategory=''; catalogBrand='';
   renderCatalogList(true);
 }
-function exitGallery(){ if(catalogDetail) renderCatalogList(true); else showHero(); }
+function exitGallery(){
+  if(catalogDetail){renderCatalogList(true);return;}
+  if(catalogFromWorkspace) showWorkspace();
+  else showHero();
+}
 function renderCatalogList(scroll){
   catalogDetail=null;
   $('galTitle').textContent='产品图鉴';
-  $('galExitLabel').textContent='返回首页';
+  $('galExitLabel').textContent=catalogFromWorkspace?'返回工作区':'返回首页';
   const brands=[...new Set(publishedCatalog().map(p=>p.brand).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
   const options=(pairs,value)=>pairs.map(([k,v])=>'<option value="'+esc(k)+'"'+(k===value?' selected':'')+'>'+esc(v)+'</option>').join('');
   const c=$('galContent');
